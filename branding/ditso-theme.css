@@ -1,0 +1,46 @@
+:root {
+  --ditso-primary: #e06d2c;
+  --ditso-primary-hover: #c4591f;
+  --ditso-primary-active: #a84917;
+  --ditso-navy: #3b4656;
+}
+
+/* Login / signup primary button */
+.registration input[type="submit"],
+.registration button[type="submit"],
+.registration .btn-primary {
+  background-color: var(--ditso-primary) !important;
+  border-color: var(--ditso-primary) !important;
+  color: #ffffff !important;
+}
+.registration input[type="submit"]:hover,
+.registration button[type="submit"]:hover,
+.registration .btn-primary:hover {
+  background-color: var(--ditso-primary-hover) !important;
+  border-color: var(--ditso-primary-hover) !important;
+}
+
+/* Main dashboard primary buttons (NEW, Deploy, Save, etc.) */
+.mdl-button--colored,
+.mdl-button--raised.mdl-button--colored,
+.k-button--blue,
+button.mdl-button--raised,
+.header-bar__primary-action {
+  background-color: var(--ditso-primary) !important;
+  color: #ffffff !important;
+}
+.mdl-button--colored:hover,
+.mdl-button--raised.mdl-button--colored:hover,
+.k-button--blue:hover {
+  background-color: var(--ditso-primary-hover) !important;
+}
+
+/* Active tabs, links & accents */
+.is-active,
+.mdl-tabs__tab.is-active,
+.registration a {
+  border-color: var(--ditso-primary) !important;
+}
+.registration a:hover {
+  color: var(--ditso-primary) !important;
+}
