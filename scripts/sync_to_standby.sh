@@ -1,4 +1,5 @@
 #!/bin/bash
+ip -4 addr show enp0s3 | grep -q "192.168.100.30" || { echo "$(date "+%F %T") - Not MASTER (no VIP); skipping sync." >> "$HOME/ditso-ha-sync/sync.log"; exit 0; }
 set -euo pipefail
 
 STANDBY="ditso@192.168.100.27"
@@ -10,7 +11,7 @@ PG_CONTAINER=$(docker ps --format '{{.Names}}' | grep -m1 'postgres')
 MONGO_CONTAINER=$(docker ps --format '{{.Names}}' | grep -m1 'mongo')
 
 # 1. Safe live database dumps
-docker exec "$PG_CONTAINER" pg_dumpall -U kobo | gzip > "$DB_DIR/postgres_latest.sql.gz"
+docker exec "$PG_CONTAINER" pg_dumpall --clean --if-exists -U kobo | gzip > "$DB_DIR/postgres_latest.sql.gz"
 docker exec "$MONGO_CONTAINER" sh -c 'mongodump --username "$MONGO_INITDB_ROOT_USERNAME" --password "$MONGO_INITDB_ROOT_PASSWORD" --authenticationDatabase admin --archive --gzip' > "$DB_DIR/mongo_latest.archive.gz"
 
 # 2. Sync DB dumps + configs/branding/scripts to Standby
