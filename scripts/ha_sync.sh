@@ -37,4 +37,5 @@ gzip -t "${DB_DIR}/mongo_latest.archive.gz"
 
 ssh "${PEER}" "mkdir -p ~/ditso-ha-sync/db"
 rsync -az "${DB_DIR}/postgres_latest.sql.gz" "${DB_DIR}/mongo_latest.archive.gz" "${PEER}:${DB_DIR}/"
+rsync -az --no-owner --no-group "${HOME}/kobo-docker/.vols/kobocat_media_uploads/" "${PEER}:${HOME}/kobo-docker/.vols/kobocat_media_uploads/"
 echo "$(date '+%F %T') - Pushed DB dumps to ${PEER} (MASTER=${MY_IP})" >> "${SYNC_DIR}/sync.log"
